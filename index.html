@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#183b35"><title>Equality Truth</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--g:#183b35;--g2:#28594e;--gold:#d9b56d;--bg:#f6f5ef;--ink:#20312d;--muted:#6b7771;--line:#e5e7df}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Myanmar",sans-serif}
+header{background:linear-gradient(135deg,var(--g),var(--g2));color:#fff;padding:24px 18px;border-radius:0 0 24px 24px}.wrap{max-width:960px;margin:auto}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border:1px solid #ffffff66;border-radius:15px;display:grid;place-items:center;color:var(--gold);font-size:25px}h1{font-size:24px;margin:0}.tag{color:#e1ebe5;font-size:13px;margin:6px 0 0}.verse{margin-top:17px;background:#ffffff13;border:1px solid #ffffff28;border-radius:14px;padding:12px;font-size:14px;line-height:1.8}
+main{max-width:960px;margin:auto;padding:16px 14px 60px}.nav{display:flex;gap:8px;overflow:auto;padding:5px 0 14px}.nav button,.secondary{white-space:nowrap;background:white;border:1px solid var(--line);color:var(--g);border-radius:999px;padding:10px 14px;font:inherit;font-size:13px}.nav button.active{background:var(--g);color:white}.section{display:none}.section.active{display:block}.title{font-size:20px;margin:8px 0 5px}.muted{color:var(--muted);font-size:13px;line-height:1.8}.card,form{background:white;border:1px solid var(--line);border-radius:17px;padding:16px;margin:10px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.card h3{margin:0 0 8px;font-size:16px}.card p{line-height:1.85;white-space:pre-wrap;margin:6px 0}.primary{background:var(--g);color:#fff;border:0;border-radius:11px;padding:11px 16px;font:inherit;margin-top:12px;cursor:pointer}.danger{background:#8d3434}.field{margin:11px 0}label{display:block;font-size:13px;margin-bottom:6px}input,textarea,select{width:100%;padding:12px;border:1px solid #d7ddd6;border-radius:10px;font:inherit;background:#fff}textarea{min-height:105px;resize:vertical}.hidden{display:none!important}.status{padding:11px 13px;border-radius:12px;background:#edf2ed;font-size:13px;line-height:1.7;margin:10px 0}.status.error{background:#faeeee;color:#8d3434}.postmeta{color:var(--muted);font-size:12px}.post-actions{display:flex;gap:8px;flex-wrap:wrap}.empty{background:white;border:1px dashed #ccd5cd;border-radius:14px;padding:20px;text-align:center;color:var(--muted);font-size:14px}.pill{display:inline-block;border-radius:20px;padding:3px 9px;background:#edf2ed;color:var(--g);font-size:11px}.foot{text-align:center;color:var(--muted);font-size:12px;padding:25px 0}
+</style></head>
+<body>
+<header><div class="wrap">
+ <div class="brand"><div class="logo">✝</div><div><h1>Equality Truth</h1><div class="tag">ယုံကြည်ခြင်း • မိတ်သဟာယ • သက်သေခံခြင်း</div></div></div>
+ <div class="verse">“သင်တို့သည် အချင်းချင်း ချစ်ကြလော့။”<br><span style="color:#e5c98f">ယောဟန် ၁၃:၃၄</span></div>
+</div></header>
+<main>
+ <div id="notice" class="status hidden" role="status"></div>
+ <section class="card" id="authBox">
+  <h3>အသင်းဝင် အကောင့်</h3><p class="muted">အကောင့်ဖွင့်ရန် သို့မဟုတ် ဝင်ရောက်ရန် အောက်ပါအချက်အလက်များ ဖြည့်ပါ။</p>
+  <div class="field"><label>အမည်ဖော်ပြရန်</label><input id="displayName" maxlength="60" placeholder="သင့်အမည်"></div>
+  <div class="field"><label>အီးမေးလ်</label><input id="email" type="email" autocomplete="email" placeholder="name@example.com"></div>
+  <div class="field"><label>စကားဝှက် (အနည်းဆုံး ၆ လုံး)</label><input id="password" type="password" minlength="6" autocomplete="current-password" placeholder="စကားဝှက်"></div>
+  <div class="post-actions"><button class="primary" id="signup">အကောင့်ဖွင့်မယ်</button><button class="secondary" id="login">ဝင်မယ်</button></div>
+  <p class="muted">အကောင့်ဖွင့်ပြီးနောက် အီးမေးလ်အတည်ပြုရန် လိုအပ်နိုင်ပါသည်။</p>
+ </section>
+ <section class="card hidden" id="userBox"><div id="who"></div><button class="secondary" id="logout">ထွက်မယ်</button></section>
+ <nav class="nav">
+  <button class="active" data-tab="home">မူလစာမျက်နှာ</button><button data-tab="word">နှုတ်ကပတ်တော်</button><button data-tab="feed">မျှဝေချက်များ</button><button data-tab="write">စာတင်ရန်</button><button data-tab="admin" id="adminTab" class="hidden">Admin</button>
+ </nav>
+ <section id="home" class="section active">
+  <h2 class="title">Equality Truth မှ ကြိုဆိုပါတယ်</h2><p class="muted">ဘုရားသခင်၏ မေတ္တာတော်ကို မျှဝေပြီး ယုံကြည်သူများ အတူတကွ ကြီးထွားရာ အသိုင်းအဝိုင်း။</p>
+  <div class="grid"><div class="card"><h3>📖 နှုတ်ကပတ်တော်</h3><p class="muted">ကျမ်းစာအကြောင်း လေ့လာပြီး မိမိတို့၏ နားလည်မှုကို မျှဝေပါ။</p></div><div class="card"><h3>🤝 မိတ်သဟာယ</h3><p class="muted">မိတ်ဆွေများနှင့် ချိတ်ဆက်ပြီး အချင်းချင်း အားပေးကြပါ။</p></div><div class="card"><h3>🕊️ သက်သေခံခြင်း</h3><p class="muted">ဘုရားသခင်၏ ကောင်းမြတ်ခြင်းကို ကိုယ်တွေ့အဖြစ် မျှဝေပါ။</p></div></div>
+  <div class="card"><h3>ဒီနေ့အတွက် အားပေးစကား</h3><p>ယုံကြည်ခြင်းလမ်းခရီးမှာ တစ်ယောက်တည်း မဟုတ်ပါ။ အချင်းချင်း ဝန်ကိုထမ်းရွက်ပြီး မေတ္တာဖြင့် အားပေးကြပါစို့။</p></div>
+ </section>
+ <section id="word" class="section"><h2 class="title">ဘုရားနှုတ်ကပတ်တော်</h2><p class="muted">ကျမ်းစာလေ့လာရန် အစပြုနိုင်သော အကြောင်းအရာများ။</p>
+  <div class="grid"><div class="card"><h3>ဘုရားသခင်၏ မေတ္တာတော်</h3><p>ဘုရားသခင်၏ မေတ္တာတော်ကို လက်ခံပြီး အခြားသူများထံလည်း မျှဝေကြပါစို့။</p></div><div class="card"><h3>ယုံကြည်ခြင်းနှင့် မျှော်လင့်ခြင်း</h3><p>အခက်အခဲများကြားတွင် ယုံကြည်ခြင်းကို ခိုင်မာစေပြီး မျှော်လင့်ခြင်းကို မစွန့်လွှတ်ကြပါစို့။</p></div><div class="card"><h3>ဆုတောင်းခြင်း</h3><p>ကျေးဇူးတင်ခြင်း၊ ဝန်ခံခြင်း၊ အကူအညီတောင်းခံခြင်းတို့ဖြင့် ဘုရားသခင်ထံ ရိုးသားစွာ ဆုတောင်းနိုင်ပါသည်။</p></div></div>
+ </section>
+ <section id="feed" class="section"><h2 class="title">အသင်းဝင်များ မျှဝေထားသောစာများ</h2><p class="muted">Admin အတည်ပြုပြီးသော စာများကို လူတိုင်းဖတ်ရှုနိုင်ပါသည်။</p><div id="feedList"><div class="empty">စာများကို ရယူနေပါတယ်...</div></div></section>
+ <section id="write" class="section"><h2 class="title">မျှဝေရန်</h2><p class="muted">စာတင်ရန် အကောင့်ဝင်ထားရပါမည်။ စာအသစ်များကို Admin အတည်ပြုပြီးမှ အများမြင်ရပါမည်။</p>
+  <form id="postForm"><div class="field"><label>အမျိုးအစား</label><select id="kind"><option>သက်သေခံချက်</option><option>အားပေးစကား</option><option>ကျမ်းစာလေ့လာချက်</option><option>ဆုတောင်းရန် တောင်းဆိုချက်</option></select></div><div class="field"><label>ခေါင်းစဉ်</label><input id="postTitle" maxlength="120" required placeholder="ခေါင်းစဉ်"></div><div class="field"><label>စာသား</label><textarea id="postBody" maxlength="5000" required placeholder="မျှဝေလိုသောအကြောင်းအရာကို ရေးပါ..."></textarea></div><button class="primary" type="submit">စစ်ဆေးရန် တင်မယ်</button></form>
+ </section>
+ <section id="admin" class="section"><h2 class="title">Admin စီမံခန့်ခွဲမှု</h2><p class="muted">Pending စာများကို စစ်ဆေးပြီး အတည်ပြုခြင်း သို့မဟုတ် ပယ်ချခြင်း ပြုလုပ်နိုင်ပါသည်။</p><div id="adminList"><div class="empty">Admin အကောင့်ဖြင့် ဝင်ထားပါက စာများကို ဤနေရာတွင် မြင်ရပါမည်။</div></div></section>
+ <div class="foot">Equality Truth • ယုံကြည်ခြင်းနှင့် မေတ္တာဖြင့် အတူတကွ</div>
+</main>
+<script>
+const SUPABASE_URL="https://ewewtrncmztlxutgaogg.supabase.co";
+const SUPABASE_ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV3ZXd0cm5jbXp0bHh1dGdhb2dnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxNzI4ODMsImV4cCI6MjExMjc0ODg4M30.fjbyICScAJkGI5UZvRklltzXpbu5ojkAnkyTtTMNtMg";
+const configured=!SUPABASE_URL.startsWith("YOUR_")&&!SUPABASE_ANON_KEY.startsWith("YOUR_");
+const db=configured?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
+let currentUser=null,isAdmin=false;
+const $=id=>document.getElementById(id);
+function notice(msg,error=false){$("notice").textContent=msg;$("notice").classList.remove("hidden","error");if(error)$("notice").classList.add("error");window.scrollTo({top:0,behavior:"smooth"});}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===b.dataset.tab));if(b.dataset.tab==="feed")loadFeed();if(b.dataset.tab==="admin")loadAdmin();}));
+async function refreshAuth(){
+ if(!db){$("authBox").classList.remove("hidden");notice("စတင်အသုံးပြုရန် README ထဲက လမ်းညွှန်အတိုင်း Supabase Project URL နှင့် anon key ကို index.html ထဲတွင် ထည့်ပါ။",true);return;}
+ const {data:{session}}=await db.auth.getSession();currentUser=session?.user||null;
+ $("authBox").classList.toggle("hidden",!!currentUser);$("userBox").classList.toggle("hidden",!currentUser);
+ if(currentUser){const {data:profile}=await db.from("profiles").select("display_name,role").eq("id",currentUser.id).maybeSingle();isAdmin=profile?.role==="admin";$("who").textContent="ဝင်ထားသူ: "+(profile?.display_name||currentUser.email)+(isAdmin?" · Admin":"");$("adminTab").classList.toggle("hidden",!isAdmin);}
+ else{isAdmin=false;$("adminTab").classList.add("hidden");}
+}
+$("signup").onclick=async()=>{if(!db)return notice("Supabase ချိတ်ဆက်မှု မပြင်ဆင်ရသေးပါ။",true);const email=$("email").value.trim(),password=$("password").value,name=$("displayName").value.trim();if(!email||password.length<6)return notice("အီးမေးလ်နှင့် အနည်းဆုံး ၆ လုံးရှိသော စကားဝှက် ဖြည့်ပါ။",true);const {error}=await db.auth.signUp({email,password,options:{data:{display_name:name||"အမည်မဖော်လိုသူ"}}});if(error)return notice(error.message,true);notice("အကောင့်ဖွင့်ရန် တောင်းဆိုချက် ပို့ပြီးပါပြီ။ အီးမေးလ်အတည်ပြုရန် လိုအပ်နိုင်ပါသည်။");await refreshAuth();};
+$("login").onclick=async()=>{if(!db)return notice("Supabase ချိတ်ဆက်မှု မပြင်ဆင်ရသေးပါ။",true);const {error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)return notice(error.message,true);notice("အကောင့်ဝင်ပြီးပါပြီ။");await refreshAuth();};
+$("logout").onclick=async()=>{await db.auth.signOut();notice("အကောင့်မှ ထွက်ပြီးပါပြီ။");await refreshAuth();};
+$("postForm").onsubmit=async e=>{e.preventDefault();if(!currentUser)return notice("စာတင်ရန် အရင် Login ဝင်ပါ။",true);const {error}=await db.from("posts").insert({author_id:currentUser.id,kind:$("kind").value,title:$("postTitle").value.trim(),body:$("postBody").value.trim(),status:"pending"});if(error)return notice(error.message,true);e.target.reset();notice("စာကို Admin စစ်ဆေးရန် ပို့ပြီးပါပြီ။ အတည်ပြုပြီးမှ အများမြင်ရပါမည်။");};
+async function loadFeed(){if(!db)return;$("feedList").innerHTML='<div class="empty">ရယူနေပါတယ်...</div>';const {data,error}=await db.from("posts").select("id,kind,title,body,created_at,profiles(display_name)").eq("status","published").order("created_at",{ascending:false}).limit(50);if(error){$("feedList").innerHTML='<div class="empty">စာများရယူ၍ မရပါ။ Database/RLS ကို စစ်ဆေးပါ။</div>';return;}if(!data.length){$("feedList").innerHTML='<div class="empty">အတည်ပြုပြီးသောစာ မရှိသေးပါ။</div>';return;}$("feedList").innerHTML=data.map(p=>`<article class="card"><span class="pill">${esc(p.kind)}</span><h3>${esc(p.title)}</h3><div class="postmeta">${esc(p.profiles?.display_name||"အသင်းဝင်")} · ${new Date(p.created_at).toLocaleDateString()}</div><p>${esc(p.body)}</p></article>`).join("");}
+async function loadAdmin(){if(!db||!isAdmin)return;$("adminList").innerHTML='<div class="empty">စစ်ဆေးနေပါတယ်...</div>';const {data,error}=await db.from("posts").select("id,kind,title,body,created_at,profiles(display_name)").eq("status","pending").order("created_at",{ascending:true});if(error){$("adminList").innerHTML='<div class="empty">Admin ခွင့်ပြုချက် မရှိပါ သို့မဟုတ် Database ကို စစ်ဆေးပါ။</div>';return;}if(!data.length){$("adminList").innerHTML='<div class="empty">စစ်ဆေးရန် စာမရှိသေးပါ။</div>';return;}$("adminList").innerHTML=data.map(p=>`<article class="card"><span class="pill">${esc(p.kind)} · စစ်ဆေးရန်</span><h3>${esc(p.title)}</h3><div class="postmeta">${esc(p.profiles?.display_name||"အသင်းဝင်")}</div><p>${esc(p.body)}</p><div class="post-actions"><button class="primary" onclick="moderate('${p.id}','published')">အတည်ပြုမယ်</button><button class="primary danger" onclick="moderate('${p.id}','rejected')">ပယ်ချမယ်</button></div></article>`).join("");}
+window.moderate=async(id,status)=>{const {error}=await db.from("posts").update({status}).eq("id",id);if(error)return notice(error.message,true);notice(status==="published"?"စာကို အတည်ပြုပြီးပါပြီ။":"စာကို ပယ်ချပြီးပါပြီ။");loadAdmin();};
+if(db)db.auth.onAuthStateChange(()=>setTimeout(refreshAuth,0));
+refreshAuth();loadFeed();
+</script></body></html>
