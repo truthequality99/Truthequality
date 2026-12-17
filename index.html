@@ -26,6 +26,7 @@ main{max-width:960px;margin:auto;padding:16px 14px 60px}.nav{display:flex;gap:8p
   <p class="muted">အကောင့်ဖွင့်ပြီးနောက် အီးမေးလ်အတည်ပြုရန် လိုအပ်နိုင်ပါသည်။</p>
  </section>
  <section class="card hidden" id="userBox"><div id="who"></div><button class="secondary" id="logout">ထွက်မယ်</button></section>
+ <div id="appContent" class="hidden">
  <nav class="nav">
   <button class="active" data-tab="home">မူလစာမျက်နှာ</button><button data-tab="word">နှုတ်ကပတ်တော်</button><button data-tab="feed">မျှဝေချက်များ</button><button data-tab="write">စာတင်ရန်</button><button data-tab="admin" id="adminTab" class="hidden">Admin</button>
  </nav>
@@ -43,6 +44,7 @@ main{max-width:960px;margin:auto;padding:16px 14px 60px}.nav{display:flex;gap:8p
  </section>
  <section id="admin" class="section"><h2 class="title">Admin စီမံခန့်ခွဲမှု</h2><p class="muted">Pending စာများကို စစ်ဆေးပြီး အတည်ပြုခြင်း သို့မဟုတ် ပယ်ချခြင်း ပြုလုပ်နိုင်ပါသည်။</p><div id="adminList"><div class="empty">Admin အကောင့်ဖြင့် ဝင်ထားပါက စာများကို ဤနေရာတွင် မြင်ရပါမည်။</div></div></section>
  <div class="foot">Equality Truth • ယုံကြည်ခြင်းနှင့် မေတ္တာဖြင့် အတူတကွ</div>
+ </div>
 </main>
 <script>
 const SUPABASE_URL="https://ewewtrncmztlxutgaogg.supabase.co";
@@ -57,8 +59,9 @@ document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",(
 async function refreshAuth(){
  if(!db){$("authBox").classList.remove("hidden");notice("စတင်အသုံးပြုရန် README ထဲက လမ်းညွှန်အတိုင်း Supabase Project URL နှင့် anon key ကို index.html ထဲတွင် ထည့်ပါ။",true);return;}
  const {data:{session}}=await db.auth.getSession();currentUser=session?.user||null;
+ $("appContent").classList.toggle("hidden",!currentUser);
  $("authBox").classList.toggle("hidden",!!currentUser);$("userBox").classList.toggle("hidden",!currentUser);
- if(currentUser){const {data:profile}=await db.from("profiles").select("display_name,role").eq("id",currentUser.id).maybeSingle();isAdmin=profile?.role==="admin";$("who").textContent="ဝင်ထားသူ: "+(profile?.display_name||currentUser.email)+(isAdmin?" · Admin":"");$("adminTab").classList.toggle("hidden",!isAdmin);}
+ if(currentUser){loadFeed();const {data:profile}=await db.from("profiles").select("display_name,role").eq("id",currentUser.id).maybeSingle();isAdmin=profile?.role==="admin";$("who").textContent="ဝင်ထားသူ: "+(profile?.display_name||currentUser.email)+(isAdmin?" · Admin":"");$("adminTab").classList.toggle("hidden",!isAdmin);}
  else{isAdmin=false;$("adminTab").classList.add("hidden");}
 }
 $("signup").onclick=async()=>{if(!db)return notice("Supabase ချိတ်ဆက်မှု မပြင်ဆင်ရသေးပါ။",true);const email=$("email").value.trim(),password=$("password").value,name=$("displayName").value.trim();if(!email||password.length<6)return notice("အီးမေးလ်နှင့် အနည်းဆုံး ၆ လုံးရှိသော စကားဝှက် ဖြည့်ပါ။",true);const {error}=await db.auth.signUp({email,password,options:{data:{display_name:name||"အမည်မဖော်လိုသူ"}}});if(error)return notice(error.message,true);notice("အကောင့်ဖွင့်ရန် တောင်းဆိုချက် ပို့ပြီးပါပြီ။ အီးမေးလ်အတည်ပြုရန် လိုအပ်နိုင်ပါသည်။");await refreshAuth();};
@@ -69,5 +72,5 @@ async function loadFeed(){if(!db)return;$("feedList").innerHTML='<div class="emp
 async function loadAdmin(){if(!db||!isAdmin)return;$("adminList").innerHTML='<div class="empty">စစ်ဆေးနေပါတယ်...</div>';const {data,error}=await db.from("posts").select("id,kind,title,body,created_at,profiles(display_name)").eq("status","pending").order("created_at",{ascending:true});if(error){$("adminList").innerHTML='<div class="empty">Admin ခွင့်ပြုချက် မရှိပါ သို့မဟုတ် Database ကို စစ်ဆေးပါ။</div>';return;}if(!data.length){$("adminList").innerHTML='<div class="empty">စစ်ဆေးရန် စာမရှိသေးပါ။</div>';return;}$("adminList").innerHTML=data.map(p=>`<article class="card"><span class="pill">${esc(p.kind)} · စစ်ဆေးရန်</span><h3>${esc(p.title)}</h3><div class="postmeta">${esc(p.profiles?.display_name||"အသင်းဝင်")}</div><p>${esc(p.body)}</p><div class="post-actions"><button class="primary" onclick="moderate('${p.id}','published')">အတည်ပြုမယ်</button><button class="primary danger" onclick="moderate('${p.id}','rejected')">ပယ်ချမယ်</button></div></article>`).join("");}
 window.moderate=async(id,status)=>{const {error}=await db.from("posts").update({status}).eq("id",id);if(error)return notice(error.message,true);notice(status==="published"?"စာကို အတည်ပြုပြီးပါပြီ။":"စာကို ပယ်ချပြီးပါပြီ။");loadAdmin();};
 if(db)db.auth.onAuthStateChange(()=>setTimeout(refreshAuth,0));
-refreshAuth();loadFeed();
+refreshAuth();
 </script></body></html>
