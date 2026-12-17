@@ -9,7 +9,18 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Myanmar",sans-serif}
 header{background:linear-gradient(135deg,var(--g),var(--g2));color:#fff;padding:24px 18px;border-radius:0 0 24px 24px}.wrap{max-width:960px;margin:auto}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border:1px solid #ffffff66;border-radius:15px;display:grid;place-items:center;color:var(--gold);font-size:25px}h1{font-size:24px;margin:0}.tag{color:#e1ebe5;font-size:13px;margin:6px 0 0}.verse{margin-top:17px;background:#ffffff13;border:1px solid #ffffff28;border-radius:14px;padding:12px;font-size:14px;line-height:1.8}
 main{max-width:960px;margin:auto;padding:16px 14px 60px}.nav{display:flex;gap:8px;overflow:auto;padding:5px 0 14px}.nav button,.secondary{white-space:nowrap;background:white;border:1px solid var(--line);color:var(--g);border-radius:999px;padding:10px 14px;font:inherit;font-size:13px}.nav button.active{background:var(--g);color:white}.section{display:none}.section.active{display:block}.title{font-size:20px;margin:8px 0 5px}.muted{color:var(--muted);font-size:13px;line-height:1.8}.card,form{background:white;border:1px solid var(--line);border-radius:17px;padding:16px;margin:10px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.card h3{margin:0 0 8px;font-size:16px}.card p{line-height:1.85;white-space:pre-wrap;margin:6px 0}.primary{background:var(--g);color:#fff;border:0;border-radius:11px;padding:11px 16px;font:inherit;margin-top:12px;cursor:pointer}.danger{background:#8d3434}.field{margin:11px 0}label{display:block;font-size:13px;margin-bottom:6px}input,textarea,select{width:100%;padding:12px;border:1px solid #d7ddd6;border-radius:10px;font:inherit;background:#fff}textarea{min-height:105px;resize:vertical}.hidden{display:none!important}.status{padding:11px 13px;border-radius:12px;background:#edf2ed;font-size:13px;line-height:1.7;margin:10px 0}.status.error{background:#faeeee;color:#8d3434}.postmeta{color:var(--muted);font-size:12px}.post-actions{display:flex;gap:8px;flex-wrap:wrap}.empty{background:white;border:1px dashed #ccd5cd;border-radius:14px;padding:20px;text-align:center;color:var(--muted);font-size:14px}.pill{display:inline-block;border-radius:20px;padding:3px 9px;background:#edf2ed;color:var(--g);font-size:11px}.foot{text-align:center;color:var(--muted);font-size:12px;padding:25px 0}
-</style></head>
+
+.auth-card{max-width:420px;margin:28px auto;padding:26px 22px;border-radius:20px;text-align:center;box-shadow:0 8px 28px #183b3510}
+.auth-icon{width:54px;height:54px;border-radius:17px;background:#eaf1ec;color:var(--g);display:grid;place-items:center;font-size:29px;margin:0 auto 15px}
+.auth-card h3{font-size:21px;margin:0 0 5px}
+.auth-card .field{text-align:left;margin:17px 0}
+.auth-card input{box-sizing:border-box;padding:14px;border-radius:11px}
+.auth-card input:focus{outline:2px solid #9bb9a7;border-color:var(--g)}
+.auth-submit{width:100%;padding:14px;font-weight:600;margin-top:10px}
+.auth-switch{margin:18px 0 5px}
+.auth-switch button{border:0;background:none;color:var(--g);font:inherit;font-weight:700;padding:4px;cursor:pointer}
+.auth-note{font-size:11px;margin-top:17px}
+\n</style></head>
 <body>
 <header><div class="wrap">
  <div class="brand"><div class="logo">✝</div><div><h1>Equality Truth</h1><div class="tag">ယုံကြည်ခြင်း • မိတ်သဟာယ • သက်သေခံခြင်း</div></div></div>
@@ -17,13 +28,27 @@ main{max-width:960px;margin:auto;padding:16px 14px 60px}.nav{display:flex;gap:8p
 </div></header>
 <main>
  <div id="notice" class="status hidden" role="status"></div>
- <section class="card" id="authBox">
-  <h3>အသင်းဝင် အကောင့်</h3><p class="muted">အကောင့်ဖွင့်ရန် သို့မဟုတ် ဝင်ရောက်ရန် အောက်ပါအချက်အလက်များ ဖြည့်ပါ။</p>
-  <div class="field"><label>အမည်ဖော်ပြရန်</label><input id="displayName" maxlength="60" placeholder="သင့်အမည်"></div>
-  <div class="field"><label>အီးမေးလ်</label><input id="email" type="email" autocomplete="email" placeholder="name@example.com"></div>
-  <div class="field"><label>စကားဝှက် (အနည်းဆုံး ၆ လုံး)</label><input id="password" type="password" minlength="6" autocomplete="current-password" placeholder="စကားဝှက်"></div>
-  <div class="post-actions"><button class="primary" id="signup">အကောင့်ဖွင့်မယ်</button><button class="secondary" id="login">ဝင်မယ်</button></div>
-  <p class="muted">အကောင့်ဖွင့်ပြီးနောက် အီးမေးလ်အတည်ပြုရန် လိုအပ်နိုင်ပါသည်။</p>
+ <section class="card auth-card" id="authBox">
+  <div class="auth-icon">✝</div>
+  <h3 id="authTitle">ပြန်လည်ကြိုဆိုပါတယ်</h3>
+  <p class="muted" id="authDescription">သင့်အကောင့်သို့ ဝင်ရောက်ပါ။</p>
+  <div class="field hidden" id="nameField">
+   <label>အမည်ဖော်ပြရန်</label>
+   <input id="displayName" maxlength="60" placeholder="သင့်အမည်">
+  </div>
+  <div class="field">
+   <label>အီးမေးလ်</label>
+   <input id="email" type="email" autocomplete="email" placeholder="name@example.com">
+  </div>
+  <div class="field">
+   <label>စကားဝှက်</label>
+   <input id="password" type="password" minlength="6" autocomplete="current-password" placeholder="စကားဝှက်">
+  </div>
+  <button class="primary auth-submit" id="login">ဝင်ရောက်မယ်</button>
+  <button class="primary auth-submit hidden" id="signup">အကောင့်ဖွင့်မယ်</button>
+  <p class="muted auth-switch" id="loginSwitch">အကောင့်မရှိသေးဘူးလား။ <button type="button" id="showSignup">အကောင့်ဖွင့်ရန်</button></p>
+  <p class="muted auth-switch hidden" id="signupSwitch">အကောင့်ရှိပြီးသားလား။ <button type="button" id="showLogin">Login ဝင်ရန်</button></p>
+  <p class="muted auth-note">အကောင့်ဖွင့်ပြီးနောက် အီးမေးလ်အတည်ပြုရန် လိုအပ်နိုင်ပါသည်။</p>
  </section>
  <section class="card hidden" id="userBox"><div id="who"></div><button class="secondary" id="logout">ထွက်မယ်</button></section>
  <div id="appContent" class="hidden">
@@ -53,6 +78,20 @@ const configured=!SUPABASE_URL.startsWith("YOUR_")&&!SUPABASE_ANON_KEY.startsWit
 const db=configured?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
 let currentUser=null,isAdmin=false;
 const $=id=>document.getElementById(id);
+function setAuthMode(mode){
+ const signup=mode==="signup";
+ $("authTitle").textContent=signup?"အကောင့်အသစ်ဖွင့်ရန်":"ပြန်လည်ကြိုဆိုပါတယ်";
+ $("authDescription").textContent=signup?"Equality Truth အသိုင်းအဝိုင်းသို့ ဝင်ရောက်ပါ။":"သင့်အကောင့်သို့ ဝင်ရောက်ပါ။";
+ $("nameField").classList.toggle("hidden",!signup);
+ $("signup").classList.toggle("hidden",!signup);
+ $("login").classList.toggle("hidden",signup);
+ $("loginSwitch").classList.toggle("hidden",signup);
+ $("signupSwitch").classList.toggle("hidden",!signup);
+}
+$("showSignup").onclick=()=>setAuthMode("signup");
+$("showLogin").onclick=()=>setAuthMode("login");
+setAuthMode("login");
+
 function notice(msg,error=false){$("notice").textContent=msg;$("notice").classList.remove("hidden","error");if(error)$("notice").classList.add("error");window.scrollTo({top:0,behavior:"smooth"});}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===b.dataset.tab));if(b.dataset.tab==="feed")loadFeed();if(b.dataset.tab==="admin")loadAdmin();}));
