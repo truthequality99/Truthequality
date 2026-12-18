@@ -217,4 +217,145 @@ async function loadAdmin(){if(!db||!isAdmin)return;$("adminList").innerHTML='<di
 window.moderate=async(id,status)=>{const {error}=await db.from("posts").update({status}).eq("id",id);if(error)return notice(error.message,true);notice(status==="published"?"စာကို အတည်ပြုပြီးပါပြီ။":"စာကို ပယ်ချပြီးပါပြီ။");loadAdmin();};
 if(db)db.auth.onAuthStateChange(()=>setTimeout(refreshAuth,0));
 refreshAuth();
+
+const fullTranslations = {
+my: {
+tag:"ယုံကြည်ခြင်း • မိတ်သဟာယ • သက်သေခံခြင်း",
+verse:"“သင်တို့သည် အချင်းချင်း ချစ်ကြလော့။”<br><span style='color:#e5c98f'>ယောဟန် ၁၃:၃၄</span>",
+homeCards:[
+["📖 နှုတ်ကပတ်တော်","ကျမ်းစာအကြောင်း လေ့လာပြီး မိမိတို့၏ နားလည်မှုကို မျှဝေပါ။"],
+["🤝 မိတ်သဟာယ","မိတ်ဆွေများနှင့် ချိတ်ဆက်ပြီး အချင်းချင်း အားပေးကြပါ။"],
+["🕊️ သက်သေခံခြင်း","ဘုရားသခင်၏ ကောင်းမြတ်ခြင်းကို ကိုယ်တွေ့အဖြစ် မျှဝေပါ။"]],
+encTitle:"ဒီနေ့အတွက် အားပေးစကား",
+enc:"ယုံကြည်ခြင်းလမ်းခရီးမှာ တစ်ယောက်တည်း မဟုတ်ပါ။ အချင်းချင်း ဝန်ကိုထမ်းရွက်ပြီး မေတ္တာဖြင့် အားပေးကြပါစို့။",
+wordTitle:"ဘုရားနှုတ်ကပတ်တော်",wordDesc:"ကျမ်းစာလေ့လာရန် အစပြုနိုင်သော အကြောင်းအရာများ။",
+wordCards:[
+["ဘုရားသခင်၏ မေတ္တာတော်","ဘုရားသခင်၏ မေတ္တာတော်ကို လက်ခံပြီး အခြားသူများထံလည်း မျှဝေကြပါစို့။"],
+["ယုံကြည်ခြင်းနှင့် မျှော်လင့်ခြင်း","အခက်အခဲများကြားတွင် ယုံကြည်ခြင်းကို ခိုင်မာစေပြီး မျှော်လင့်ခြင်းကို မစွန့်လွှတ်ကြပါစို့။"],
+["ဆုတောင်းခြင်း","ကျေးဇူးတင်ခြင်း၊ ဝန်ခံခြင်း၊ အကူအညီတောင်းခံခြင်းတို့ဖြင့် ဘုရားသခင်ထံ ရိုးသားစွာ ဆုတောင်းနိုင်ပါသည်။"]],
+feedTitle:"အသင်းဝင်များ မျှဝေထားသောစာများ",feedDesc:"Admin အတည်ပြုပြီးသော စာများကို လူတိုင်းဖတ်ရှုနိုင်ပါသည်။",
+writeTitle:"မျှဝေရန်",writeDesc:"စာတင်ရန် အကောင့်ဝင်ထားရပါမည်။ စာအသစ်များကို Admin အတည်ပြုပြီးမှ အများမြင်ရပါမည်။",
+kind:"အမျိုးအစား",kinds:["သက်သေခံချက်","အားပေးစကား","ကျမ်းစာလေ့လာချက်","ဆုတောင်းရန် တောင်းဆိုချက်"],
+postTitle:"ခေါင်းစဉ်",body:"စာသား",titlePlaceholder:"ခေါင်းစဉ်",bodyPlaceholder:"မျှဝေလိုသောအကြောင်းအရာကို ရေးပါ...",submit:"စစ်ဆေးရန် တင်မယ်",
+adminTitle:"Admin စီမံခန့်ခွဲမှု",adminDesc:"Pending စာများကို စစ်ဆေးပြီး အတည်ပြုခြင်း သို့မဟုတ် ပယ်ချခြင်း ပြုလုပ်နိုင်ပါသည်။",
+footer:"Equality Truth • ယုံကြည်ခြင်းနှင့် မေတ္တာဖြင့် အတူတကွ",
+loading:"စာများကို ရယူနေပါတယ်...",empty:"အတည်ပြုပြီးသောစာ မရှိသေးပါ။",
+loadingAdmin:"စစ်ဆေးနေပါတယ်...",noAdmin:"Admin အကောင့်ဖြင့် ဝင်ထားပါက စာများကို ဤနေရာတွင် မြင်ရပါမည်။",
+review:"စစ်ဆေးရန်",approve:"အတည်ပြုမယ်",reject:"ပယ်ချမယ်",member:"အသင်းဝင်",
+logged:"ဝင်ထားသူ: ",admin:"Admin",
+messages:{
+"အကောင့်ဝင်ပြီးပါပြီ။":"အကောင့်ဝင်ပြီးပါပြီ။",
+"စာတင်ရန် အရင် Login ဝင်ပါ။":"စာတင်ရန် အရင် Login ဝင်ပါ။",
+"အီးမေးလ်နှင့် အနည်းဆုံး ၆ လုံးရှိသော စကားဝှက် ဖြည့်ပါ။":"အီးမေးလ်နှင့် အနည်းဆုံး ၆ လုံးရှိသော စကားဝှက် ဖြည့်ပါ။",
+"အကောင့်မှ ထွက်ပြီးပါပြီ။":"အကောင့်မှ ထွက်ပြီးပါပြီ။"
+}
+},
+en: {
+tag:"Faith • Fellowship • Testimony",
+verse:"“Love one another.”<br><span style='color:#e5c98f'>John 13:34</span>",
+homeCards:[
+["📖 The Word","Study the Bible and share your understanding."],
+["🤝 Fellowship","Connect with friends and encourage one another."],
+["🕊️ Testimony","Share your personal experiences of God's goodness."]],
+encTitle:"Today's Encouragement",
+enc:"You are not alone on your journey of faith. Carry one another's burdens and encourage each other with love.",
+wordTitle:"The Word of God",wordDesc:"Topics to help you begin studying the Bible.",
+wordCards:[
+["God's Love","Receive God's love and share it with others."],
+["Faith and Hope","Strengthen your faith and hold on to hope through difficulties."],
+["Prayer","Pray honestly to God with thanksgiving, confession, and requests for help."]],
+feedTitle:"Community Posts",feedDesc:"Everyone can read posts approved by an admin.",
+writeTitle:"Share a Post",writeDesc:"You must be logged in to post. New posts become public after admin approval.",
+kind:"Category",kinds:["Testimony","Encouragement","Bible Study","Prayer Request"],
+postTitle:"Title",body:"Content",titlePlaceholder:"Post title",bodyPlaceholder:"Write what you would like to share...",submit:"Submit for Review",
+adminTitle:"Admin Management",adminDesc:"Review pending posts and approve or reject them.",
+footer:"Equality Truth • Growing together in faith and love",
+loading:"Loading posts...",empty:"There are no approved posts yet.",
+loadingAdmin:"Checking...",noAdmin:"Sign in with an admin account to view posts here.",
+review:"Pending review",approve:"Approve",reject:"Reject",member:"Member",
+logged:"Signed in as: ",admin:"Admin",
+messages:{
+"အကောင့်ဝင်ပြီးပါပြီ။":"You are now signed in.",
+"စာတင်ရန် အရင် Login ဝင်ပါ။":"Please log in before posting.",
+"အီးမေးလ်နှင့် အနည်းဆုံး ၆ လုံးရှိသော စကားဝှက် ဖြည့်ပါ။":"Enter an email and a password of at least 6 characters.",
+"အကောင့်မှ ထွက်ပြီးပါပြီ။":"You have logged out."
+}
+},
+th: {
+tag:"ศรัทธา • สามัคคีธรรม • คำพยาน",
+verse:"“จงรักซึ่งกันและกัน”<br><span style='color:#e5c98f'>ยอห์น 13:34</span>",
+homeCards:[
+["📖 พระวจนะ","ศึกษาพระคัมภีร์และแบ่งปันความเข้าใจของคุณ"],
+["🤝 สามัคคีธรรม","เชื่อมสัมพันธ์กับเพื่อนและให้กำลังใจซึ่งกันและกัน"],
+["🕊️ คำพยาน","แบ่งปันประสบการณ์ถึงความดีงามของพระเจ้า"]],
+encTitle:"กำลังใจประจำวัน",
+enc:"คุณไม่ได้เดินบนเส้นทางแห่งความเชื่อเพียงลำพัง จงช่วยแบกภาระและให้กำลังใจกันด้วยความรัก",
+wordTitle:"พระวจนะของพระเจ้า",wordDesc:"หัวข้อเริ่มต้นสำหรับการศึกษาพระคัมภีร์",
+wordCards:[
+["ความรักของพระเจ้า","รับความรักของพระเจ้าและแบ่งปันให้ผู้อื่น"],
+["ความเชื่อและความหวัง","เสริมสร้างความเชื่อและยึดมั่นในความหวังเมื่อเผชิญความยากลำบาก"],
+["การอธิษฐาน","อธิษฐานต่อพระเจ้าด้วยความจริงใจ ทั้งการขอบพระคุณ การสารภาพ และการขอความช่วยเหลือ"]],
+feedTitle:"โพสต์จากสมาชิก",feedDesc:"ทุกคนสามารถอ่านโพสต์ที่ผู้ดูแลอนุมัติแล้ว",
+writeTitle:"แบ่งปันโพสต์",writeDesc:"คุณต้องเข้าสู่ระบบก่อนโพสต์ โพสต์ใหม่จะแสดงต่อสาธารณะหลังผู้ดูแลอนุมัติ",
+kind:"หมวดหมู่",kinds:["คำพยาน","กำลังใจ","ศึกษาพระคัมภีร์","คำอธิษฐาน"],
+postTitle:"หัวข้อ",body:"เนื้อหา",titlePlaceholder:"หัวข้อโพสต์",bodyPlaceholder:"เขียนสิ่งที่คุณต้องการแบ่งปัน...",submit:"ส่งเพื่อตรวจสอบ",
+adminTitle:"การจัดการผู้ดูแล",adminDesc:"ตรวจสอบโพสต์ที่รออนุมัติ แล้วอนุมัติหรือปฏิเสธ",
+footer:"Equality Truth • เติบโตไปด้วยกันในความเชื่อและความรัก",
+loading:"กำลังโหลดโพสต์...",empty:"ยังไม่มีโพสต์ที่ได้รับอนุมัติ",
+loadingAdmin:"กำลังตรวจสอบ...",noAdmin:"เข้าสู่ระบบด้วยบัญชีผู้ดูแลเพื่อดูโพสต์ที่นี่",
+review:"รอตรวจสอบ",approve:"อนุมัติ",reject:"ปฏิเสธ",member:"สมาชิก",
+logged:"เข้าสู่ระบบโดย: ",admin:"ผู้ดูแล",
+messages:{
+"အကောင့်ဝင်ပြီးပါပြီ။":"เข้าสู่ระบบแล้ว",
+"စာတင်ရန် အရင် Login ဝင်ပါ။":"กรุณาเข้าสู่ระบบก่อนโพสต์",
+"အီးမေးလ်နှင့် အနည်းဆုံး ၆ လုံးရှိသော စကားဝှက် ဖြည့်ပါ။":"กรุณากรอกอีเมลและรหัสผ่านอย่างน้อย 6 ตัวอักษร",
+"အကောင့်မှ ထွက်ပြီးပါပြီ။":"ออกจากระบบแล้ว"
+}
+}
+};
+
+function applyFullLanguage(lang){
+ const t=fullTranslations[lang]||fullTranslations.my;
+ document.documentElement.lang=lang;
+ const put=(selector,value)=>{const e=document.querySelector(selector);if(e)e.textContent=value;};
+ put(".tag",t.tag);
+ const verse=document.querySelector(".verse");if(verse)verse.innerHTML=t.verse;
+ const homeGrid=document.querySelector("#home .grid");
+ if(homeGrid)homeGrid.innerHTML=t.homeCards.map(x=>`<div class="card"><h3>${x[0]}</h3><p class="muted">${x[1]}</p></div>`).join("");
+ const enc=document.querySelector("#home .card:last-child");
+ if(enc)enc.innerHTML=`<h3>${t.encTitle}</h3><p>${t.enc}</p>`;
+ put("#word .title",t.wordTitle);put("#word > .muted",t.wordDesc);
+ const wordGrid=document.querySelector("#word .grid");
+ if(wordGrid)wordGrid.innerHTML=t.wordCards.map(x=>`<div class="card"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join("");
+ put("#feed .title",t.feedTitle);put("#feed > .muted",t.feedDesc);
+ put("#write .title",t.writeTitle);put("#write > .muted",t.writeDesc);
+ const fields=document.querySelectorAll("#postForm .field");
+ if(fields.length>=3){
+  fields[0].querySelector("label").textContent=t.kind;
+  fields[0].querySelectorAll("option").forEach((o,i)=>o.textContent=t.kinds[i]);
+  fields[1].querySelector("label").textContent=t.postTitle;
+  fields[1].querySelector("input").placeholder=t.titlePlaceholder;
+  fields[2].querySelector("label").textContent=t.body;
+  fields[2].querySelector("textarea").placeholder=t.bodyPlaceholder;
+ }
+ const submit=document.querySelector("#postForm button[type=submit]");if(submit)submit.textContent=t.submit;
+ put("#admin .title",t.adminTitle);put("#admin > .muted",t.adminDesc);
+ put(".foot",t.footer);
+ const fl=document.querySelector("#feedList .empty");if(fl)fl.textContent=t.loading;
+ const al=document.querySelector("#adminList .empty");if(al)al.textContent=t.noAdmin;
+ localStorage.setItem("equalityTruthLanguage",lang);
+}
+const oldNotice=window.notice;
+window.notice=function(msg,error=false){
+ const lang=localStorage.getItem("equalityTruthLanguage")||"my";
+ const t=fullTranslations[lang]||fullTranslations.my;
+ oldNotice(t.messages[msg]||msg,error);
+};
+const fullLanguageSelect=document.getElementById("languageSelect");
+if(fullLanguageSelect){
+ fullLanguageSelect.addEventListener("change",()=>applyFullLanguage(fullLanguageSelect.value));
+ applyFullLanguage(fullLanguageSelect.value||localStorage.getItem("equalityTruthLanguage")||"my");
+}
+</script>
+
 </script></body></html>
