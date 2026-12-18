@@ -24,6 +24,13 @@ main{max-width:960px;margin:auto;padding:16px 14px 60px}.nav{display:flex;gap:8p
 <body>
 <header><div class="wrap">
  <div class="brand"><div class="logo">✝</div><div><h1>Equality Truth</h1><div class="tag">ယုံကြည်ခြင်း • မိတ်သဟာယ • သက်သေခံခြင်း</div></div></div>
+ <div style="text-align:right;margin-top:14px">
+  <select id="languageSelect" aria-label="Language" style="width:auto;padding:8px 12px;border-radius:10px">
+    <option value="my">🇲🇲 မြန်မာ</option>
+    <option value="en">🇬🇧 English</option>
+    <option value="th">🇹🇭 ไทย</option>
+  </select>
+ </div>
  <div class="verse">“သင်တို့သည် အချင်းချင်း ချစ်ကြလော့။”<br><span style="color:#e5c98f">ယောဟန် ၁၃:၃၄</span></div>
 </div></header>
 <main>
@@ -56,7 +63,7 @@ main{max-width:960px;margin:auto;padding:16px 14px 60px}.nav{display:flex;gap:8p
   <button class="active" data-tab="home">မူလစာမျက်နှာ</button><button data-tab="word">နှုတ်ကပတ်တော်</button><button data-tab="feed">မျှဝေချက်များ</button><button data-tab="write">စာတင်ရန်</button><button data-tab="admin" id="adminTab" class="hidden">Admin</button>
  </nav>
  <section id="home" class="section active">
-  <h2 class="title">Equality Truth မှ ကြိုဆိုပါတယ်</h2><p class="muted">ဘုရားသခင်၏ မေတ္တာတော်ကို မျှဝေပြီး ယုံကြည်သူများ အတူတကွ ကြီးထွားရာ အသိုင်းအဝိုင်း။</p>
+  <h2 class="title" id="homeTitle">Equality Truth မှ ကြိုဆိုပါတယ်</h2><p class="muted" id="homeDescription">ဘုရားသခင်၏ မေတ္တာတော်ကို မျှဝေပြီး ယုံကြည်သူများ အတူတကွ ကြီးထွားရာ အသိုင်းအဝိုင်း။</p>
   <div class="grid"><div class="card"><h3>📖 နှုတ်ကပတ်တော်</h3><p class="muted">ကျမ်းစာအကြောင်း လေ့လာပြီး မိမိတို့၏ နားလည်မှုကို မျှဝေပါ။</p></div><div class="card"><h3>🤝 မိတ်သဟာယ</h3><p class="muted">မိတ်ဆွေများနှင့် ချိတ်ဆက်ပြီး အချင်းချင်း အားပေးကြပါ။</p></div><div class="card"><h3>🕊️ သက်သေခံခြင်း</h3><p class="muted">ဘုရားသခင်၏ ကောင်းမြတ်ခြင်းကို ကိုယ်တွေ့အဖြစ် မျှဝေပါ။</p></div></div>
   <div class="card"><h3>ဒီနေ့အတွက် အားပေးစကား</h3><p>ယုံကြည်ခြင်းလမ်းခရီးမှာ တစ်ယောက်တည်း မဟုတ်ပါ။ အချင်းချင်း ဝန်ကိုထမ်းရွက်ပြီး မေတ္တာဖြင့် အားပေးကြပါစို့။</p></div>
  </section>
@@ -72,6 +79,104 @@ main{max-width:960px;margin:auto;padding:16px 14px 60px}.nav{display:flex;gap:8p
  </div>
 </main>
 <script>
+
+const translations = {
+my: {
+  authTitle:"ပြန်လည်ကြိုဆိုပါတယ်",
+  authSignupTitle:"အကောင့်အသစ်ဖွင့်ရန်",
+  authSignupDescription:"Equality Truth အသိုင်းအဝိုင်းသို့ ဝင်ရောက်ပါ။",
+  authDescription:"သင့်အကောင့်သို့ ဝင်ရောက်ပါ။",
+  nameLabel:"အမည်ဖော်ပြရန်", namePlaceholder:"သင့်အမည်",
+  emailLabel:"အီးမေးလ်", passwordLabel:"စကားဝှက်",
+  login:"ဝင်ရောက်မယ်", signup:"အကောင့်ဖွင့်မယ်",
+  loginSwitch:"အကောင့်မရှိသေးဘူးလား။",
+  showSignup:"အကောင့်ဖွင့်ရန်",
+  signupSwitch:"အကောင့်ရှိပြီးသားလား။",
+  showLogin:"Login ဝင်ရန်",
+  authNote:"အကောင့်ဖွင့်ပြီးနောက် အီးမေးလ်အတည်ပြုရန် လိုအပ်နိုင်ပါသည်။",
+  logout:"ထွက်မယ်",
+  navHome:"မူလစာမျက်နှာ", navWord:"နှုတ်ကပတ်တော်",
+  navFeed:"မျှဝေချက်များ", navWrite:"စာတင်ရန်",
+  homeTitle:"Equality Truth မှ ကြိုဆိုပါတယ်",
+  homeDescription:"ဘုရားသခင်၏ မေတ္တာတော်ကို မျှဝေပြီး ယုံကြည်သူများ အတူတကွ ကြီးထွားရာ အသိုင်းအဝိုင်း။"
+},
+en: {
+  authTitle:"Welcome Back",
+  authSignupTitle:"Create an Account",
+  authSignupDescription:"Join the Equality Truth community.",
+  authDescription:"Sign in to your account.",
+  nameLabel:"Display Name", namePlaceholder:"Your name",
+  emailLabel:"Email", passwordLabel:"Password",
+  login:"Log In", signup:"Create Account",
+  loginSwitch:"Don't have an account?",
+  showSignup:"Sign Up",
+  signupSwitch:"Already have an account?",
+  showLogin:"Log In",
+  authNote:"Email confirmation may be required after registration.",
+  logout:"Log Out",
+  navHome:"Home", navWord:"Bible", navFeed:"Community Posts",
+  navWrite:"Create Post",
+  homeTitle:"Welcome to Equality Truth",
+  homeDescription:"A community where believers share God's love and grow together."
+},
+th: {
+  authTitle:"ยินดีต้อนรับกลับ",
+  authSignupTitle:"สมัครสมาชิก",
+  authSignupDescription:"เข้าร่วมชุมชน Equality Truth",
+  authDescription:"เข้าสู่บัญชีของคุณ",
+  nameLabel:"ชื่อที่แสดง", namePlaceholder:"ชื่อของคุณ",
+  emailLabel:"อีเมล", passwordLabel:"รหัสผ่าน",
+  login:"เข้าสู่ระบบ", signup:"สมัครสมาชิก",
+  loginSwitch:"ยังไม่มีบัญชีใช่ไหม?",
+  showSignup:"สมัครสมาชิก",
+  signupSwitch:"มีบัญชีอยู่แล้วใช่ไหม?",
+  showLogin:"เข้าสู่ระบบ",
+  authNote:"อาจต้องยืนยันอีเมลหลังสมัครสมาชิก",
+  logout:"ออกจากระบบ",
+  navHome:"หน้าหลัก", navWord:"พระคัมภีร์",
+  navFeed:"โพสต์ชุมชน", navWrite:"สร้างโพสต์",
+  homeTitle:"ยินดีต้อนรับสู่ Equality Truth",
+  homeDescription:"ชุมชนที่ผู้เชื่อแบ่งปันความรักของพระเจ้าและเติบโตไปด้วยกัน"
+}
+};
+
+function applyLanguage(lang){
+  const t=translations[lang]||translations.my;
+  document.documentElement.lang=lang;
+  const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
+  set("authTitle",t.authTitle);
+  set("authDescription",t.authDescription);
+  set("login",t.login);
+  set("signup",t.signup);
+  set("showSignup",t.showSignup);
+  set("showLogin",t.showLogin);
+  set("logout",t.logout);
+  set("homeTitle",t.homeTitle);
+  set("homeDescription",t.homeDescription);
+  const labels=document.querySelectorAll("#authBox label");
+  if(labels[0])labels[0].textContent=t.nameLabel;
+  if(labels[1])labels[1].textContent=t.emailLabel;
+  if(labels[2])labels[2].textContent=t.passwordLabel;
+  document.getElementById("displayName").placeholder=t.namePlaceholder;
+  const switches=document.getElementById("loginSwitch");
+  if(switches)switches.firstChild.textContent=t.loginSwitch+" ";
+  const signupSwitch=document.getElementById("signupSwitch");
+  if(signupSwitch)signupSwitch.firstChild.textContent=t.signupSwitch+" ";
+  const nav=document.querySelectorAll(".nav button");
+  [t.navHome,t.navWord,t.navFeed,t.navWrite].forEach((v,i)=>{if(nav[i])nav[i].textContent=v;});
+  const note=document.querySelector(".auth-note");
+  if(note)note.textContent=t.authNote;
+  localStorage.setItem("equalityTruthLanguage",lang);
+  if(typeof setAuthMode==="function")setAuthMode(document.getElementById("signup").classList.contains("hidden")?"login":"signup");
+}
+const languageSelect=document.getElementById("languageSelect");
+if(languageSelect){
+  const savedLanguage=localStorage.getItem("equalityTruthLanguage")||"my";
+  languageSelect.value=savedLanguage;
+  applyLanguage(savedLanguage);
+  languageSelect.addEventListener("change",()=>applyLanguage(languageSelect.value));
+}
+
 const SUPABASE_URL="https://ewewtrncmztlxutgaogg.supabase.co";
 const SUPABASE_ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV3ZXd0cm5jbXp0bHh1dGdhb2dnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxNzI4ODMsImV4cCI6MjExMjc0ODg4M30.fjbyICScAJkGI5UZvRklltzXpbu5ojkAnkyTtTMNtMg";
 const configured=!SUPABASE_URL.startsWith("YOUR_")&&!SUPABASE_ANON_KEY.startsWith("YOUR_");
@@ -80,8 +185,9 @@ let currentUser=null,isAdmin=false;
 const $=id=>document.getElementById(id);
 function setAuthMode(mode){
  const signup=mode==="signup";
- $("authTitle").textContent=signup?"အကောင့်အသစ်ဖွင့်ရန်":"ပြန်လည်ကြိုဆိုပါတယ်";
- $("authDescription").textContent=signup?"Equality Truth အသိုင်းအဝိုင်းသို့ ဝင်ရောက်ပါ။":"သင့်အကောင့်သို့ ဝင်ရောက်ပါ။";
+ const t=translations[document.documentElement.lang]||translations.my;
+ $("authTitle").textContent=signup?t.authSignupTitle:t.authTitle;
+ $("authDescription").textContent=signup?t.authSignupDescription:t.authDescription;
  $("nameField").classList.toggle("hidden",!signup);
  $("signup").classList.toggle("hidden",!signup);
  $("login").classList.toggle("hidden",signup);
