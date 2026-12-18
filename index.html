@@ -167,7 +167,6 @@ function applyLanguage(lang){
   const note=document.querySelector(".auth-note");
   if(note)note.textContent=t.authNote;
   localStorage.setItem("equalityTruthLanguage",lang);
-  if(typeof setAuthMode==="function")setAuthMode(document.getElementById("signup").classList.contains("hidden")?"login":"signup");
 }
 const languageSelect=document.getElementById("languageSelect");
 if(languageSelect){
